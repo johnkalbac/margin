@@ -66,7 +66,87 @@ const baseTheme = EditorView.theme({
   '.cm-cursor, .cm-dropCursor': {
     borderLeftColor: 'var(--ink)',
     borderLeftWidth: '1.5px'
-  }
+  },
+
+  /*
+   * The find panel (@codemirror/search). CodeMirror's own defaults are a #f5f5f5
+   * strip with gradient buttons and silver fields, in both modes — the one part
+   * of the editor that ignored the tokens. These selectors match the specificity
+   * of the defaults they replace, so this theme wins on order alone.
+   */
+  '.cm-panels': {
+    backgroundColor: 'var(--canvas)',
+    color: 'var(--ink-soft)',
+    font: 'var(--type-meta)'
+  },
+
+  '.cm-panels-top': { borderBottom: 'var(--divider)' },
+  '.cm-panels-bottom': { borderTop: 'var(--divider)' },
+
+  '.cm-panel.cm-search': {
+    padding: '6px 32px 6px 0',
+    '& input, & button, & label': { margin: '3px 8px 3px 0' },
+    '& label': {
+      fontSize: 'var(--size-meta)',
+      color: 'var(--ui-quiet)'
+    },
+    '& input[type=checkbox]': {
+      marginRight: '4px',
+      accentColor: 'var(--primary)'
+    },
+    '& [name=close]': {
+      top: '6px',
+      right: '4px',
+      color: 'var(--ui-quiet)',
+      fontSize: '18px',
+      lineHeight: '1',
+      cursor: 'default'
+    },
+    '& [name=close]:hover': { color: 'var(--ink)' }
+  },
+
+  '.cm-textfield': {
+    font: 'inherit',
+    fontFamily: 'var(--font-mono)',
+    color: 'var(--ink)',
+    backgroundColor: 'var(--canvas)',
+    border: '1px solid var(--hairline-soft)',
+    borderRadius: 'var(--radius-xs)',
+    padding: '3px 8px',
+    userSelect: 'text'
+  },
+
+  '.cm-textfield:focus': {
+    outline: 'none',
+    borderColor: 'var(--focus-ring)'
+  },
+
+  '.cm-button': {
+    font: 'var(--type-meta)',
+    color: 'var(--ink-soft)',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
+    border: '1px solid var(--hairline-soft)',
+    borderRadius: 'var(--radius-xs)',
+    padding: '3px 10px',
+    cursor: 'default',
+    '&:hover': { backgroundColor: 'var(--hairline)' },
+    '&:active': { backgroundImage: 'none', backgroundColor: 'var(--hairline-soft)' }
+  },
+
+  // The current match carries the selection colour; every other match a
+  // quieter wash of the same neutral, never a signal colour.
+  '.cm-searchMatch': {
+    backgroundColor: 'var(--editor-match)',
+    outline: 'none'
+  },
+
+  '.cm-searchMatch.cm-searchMatch-selected': {
+    backgroundColor: 'var(--editor-selection)'
+  },
+
+  // highlightSelectionMatches defaults to a green wash.
+  '.cm-selectionMatch': { backgroundColor: 'var(--editor-match)' }
 })
 
 /**

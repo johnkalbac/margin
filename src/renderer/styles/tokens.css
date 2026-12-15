@@ -229,7 +229,15 @@
    * opaque fill hides any selection on the cursor's line.
    */
   --editor-selection: rgba(90, 100, 114, 0.24);
+  --editor-match: rgba(90, 100, 114, 0.12); /* find hits, other occurrences */
   --editor-active-line: rgba(10, 10, 10, 0.02);
+
+  /*
+   * Native form controls and scrollbars follow this, not the tokens. Declared
+   * explicitly so the app's theme wins over the OS appearance in either
+   * direction; dark mode flips it below.
+   */
+  color-scheme: light;
 }
 
 /*
@@ -266,7 +274,11 @@
   --ui-quieter: var(--mute);
 
   --editor-selection: rgba(151, 161, 175, 0.3);
+  --editor-match: rgba(151, 161, 175, 0.16);
   --editor-active-line: rgba(255, 255, 255, 0.025);
+
+  /* Without this, Chromium draws its light scrollbar track on the dark panes. */
+  color-scheme: dark;
 }
 
 /*
