@@ -77,6 +77,14 @@ name and subtitle ("Margin", "Markdown", "Editor", "preview") are indexed anyway
 md,writing,writer,notes,text,plain text,commonmark,gfm,diff,compare,history,readme,docs
 ```
 
+**What's New in This Version (4000).** Per build; 1.0.4:
+
+```
+• Find and replace now matches Margin's light and dark appearance.
+• Scroll bars are dark in dark mode.
+• Security updates to the Markdown renderer, the HTML sanitizer and the app runtime.
+```
+
 | Field | Value |
 | --- | --- |
 | Support URL | `https://github.com/johnkalbac/margin/issues` |
