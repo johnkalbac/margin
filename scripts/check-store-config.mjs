@@ -40,7 +40,12 @@ for (const target of targets) {
 
     const plist = readFileSync(join(root, config.mas.entitlements), 'utf8')
     // Strip comments first: the file's own header mentions the keys it sets.
-    const body = plist.replace(/<!--[\s\S]*?-->/g, '')
+    let body = plist
+    let previous
+    do {
+      previous = body
+      body = body.replace(/<!--[\s\S]*?-->/g, '')
+    } while (body !== previous)
     if (!body.includes('<key>com.apple.security.app-sandbox</key>')) {
       problems.push(`mas: ${config.mas.entitlements} does not enable the App Sandbox`)
     }
